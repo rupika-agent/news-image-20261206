@@ -365,15 +365,18 @@ ALSO_TODAY = [
 
 
 # ------------------------------------------------------------------- layout
-def draw_page():
-    c = Canvas(W, H, PAPER)
-
-    # Masthead: navy band, title, date, globe.
+def draw_masthead(c):
+    """Navy masthead band: title, date line, wireframe globe, red rule."""
     c.rect(0, 0, W, 104, NAVY)
     c.text(LEFT, 20, "WORLD NEWS", 7, WHITE)
     c.text(LEFT, 76, "SUNDAY 6 DECEMBER 2026", 2, (200, 208, 224))
     draw_wireframe_globe(c, 922, 52, 34, WHITE)
     c.rect(0, 104, W, 6, RED)
+
+
+def draw_page():
+    c = Canvas(W, H, PAPER)
+    draw_masthead(c)
 
     # Lead story: Bitcoin, text left, chart right.
     y = 120
